@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emmedi</title>
+<meta name="apple-itunes-app" content="app-id=6850124482">
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#1c1c1c;color:#fff;font:17px -apple-system,system-ui,sans-serif}
+main{max-width:460px;margin:0 auto;padding:40px 20px}
+.top{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;margin-bottom:28px}
+.logo{width:34px;height:34px;border-radius:9px;background:#2f2f2f;display:flex;align-items:center;justify-content:center}
+.card{background:#2f2f2f;border-radius:22px;padding:22px}
+.lbl{color:#a1a1a6;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+h1{font-size:24px;margin:6px 0 10px}
+.nota{white-space:pre-wrap;color:#e5e5ea;margin:0 0 14px}
+.quando{color:#a1a1a6}
+.btn{display:block;text-align:center;margin-top:14px;padding:15px;border-radius:14px;font-weight:600;text-decoration:none;font-size:17px}
+.w{background:#fff;color:#111}.g{background:#6b6b6b;color:#fff}
+.hint{color:#a1a1a6;font-size:14px;margin-top:22px;line-height:1.45}
+.err{color:#ffb0a8}
+</style></head>
+<body><main>
+<div class="top"><div class="logo"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 1h14a2 2 0 0 1 2 2v9h-6a1 1 0 0 0-1 1v6H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm11 13h5l-5 5z" fill="#fff"/></svg></div>Emmedi</div>
+<div class="card" id="card"></div>
+<a class="btn w" id="store" href="https://apps.apple.com/app/id6850124482"></a>
+<a class="btn g" id="cal" href="#"></a>
+<p class="hint" id="hint"></p>
+</main>
+<script>
+const L = {
+ it:{lbl:"Promemoria",store:"Scarica Emmedi",cal:"Aggiungi al Calendario",hint:"Hai già Emmedi? Torna al messaggio e tocca il link: Emmedi si apre e ti chiede di aggiungere il promemoria con la stessa nota, ora e suoneria.",err:"Questo link non contiene un promemoria valido.",rip:{giorno:"Ogni giorno",settimana:"Ogni settimana",giorni:"Giorni scelti",mese:"Ogni mese"}},
+ pt:{lbl:"Lembrete",store:"Descarregar o Emmedi",cal:"Adicionar ao Calendário",hint:"Já tens o Emmedi? Volta à mensagem e toca no link: o Emmedi abre e pergunta se queres adicionar o lembrete com a mesma nota, hora e toque.",err:"Este link não contém um lembrete válido.",rip:{giorno:"Todos os dias",settimana:"Todas as semanas",giorni:"Dias escolhidos",mese:"Todos os meses"}},
+ en:{lbl:"Reminder",store:"Get Emmedi",cal:"Add to Calendar",hint:"Already have Emmedi? Go back to the message and tap the link: Emmedi opens and asks to add the reminder with the same note, time and sound.",err:"This link doesn't contain a valid reminder.",rip:{giorno:"Every day",settimana:"Every week",giorni:"Chosen days",mese:"Every month"}},
+ fr:{lbl:"Rappel",store:"Télécharger Emmedi",cal:"Ajouter au calendrier",hint:"Vous avez déjà Emmedi ? Revenez au message et touchez le lien : Emmedi s'ouvre et propose d'ajouter le rappel avec la même note, heure et sonnerie.",err:"Ce lien ne contient pas de rappel valide.",rip:{giorno:"Chaque jour",settimana:"Chaque semaine",giorni:"Jours choisis",mese:"Chaque mois"}},
+ de:{lbl:"Erinnerung",store:"Emmedi laden",cal:"Zum Kalender hinzufügen",hint:"Du hast Emmedi schon? Geh zurück zur Nachricht und tippe auf den Link: Emmedi öffnet sich und fragt, ob du die Erinnerung mit gleicher Notiz, Uhrzeit und Ton hinzufügen willst.",err:"Dieser Link enthält keine gültige Erinnerung.",rip:{giorno:"Jeden Tag",settimana:"Jede Woche",giorni:"Ausgewählte Tage",mese:"Jeden Monat"}},
+ es:{lbl:"Recordatorio",store:"Descargar Emmedi",cal:"Añadir al calendario",hint:"¿Ya tienes Emmedi? Vuelve al mensaje y toca el enlace: Emmedi se abre y te pregunta si quieres añadir el recordatorio con la misma nota, hora y tono.",err:"Este enlace no contiene un recordatorio válido.",rip:{giorno:"Cada día",settimana:"Cada semana",giorni:"Días elegidos",mese:"Cada mes"}}
+};
+const lang = (navigator.language||"it").slice(0,2), t = L[lang] || L.en;
+document.documentElement.lang = lang;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function leggi(){
+  try{
+    let h = location.hash.slice(1); if(!h) return null;
+    h = h.replace(/-/g,"+").replace(/_/g,"/"); while(h.length%4) h+="=";
+    const bytes = Uint8Array.from(atob(h), c => c.charCodeAt(0));
+    const p = JSON.parse(new TextDecoder().decode(bytes));
+    return (p && typeof p.testo === "string") ? p : null;
+  }catch(e){ return null }
+}
+const p = leggi();
+document.getElementById("store").textContent = t.store;
+document.getElementById("hint").textContent = t.hint;
+const cal = document.getElementById("cal");
+if(!p){
+  document.getElementById("card").innerHTML = '<p class="err">'+esc(t.err)+'</p>';
+  cal.style.display = "none";
+}else{
+  const d = new Date(p.data);
+  const quando = isNaN(d) ? "" : d.toLocaleString(lang, {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+  const rip = p.ripeti && p.ripeti !== "mai" ? " · " + (t.rip[p.ripeti]||"") : "";
+  document.getElementById("card").innerHTML =
+    '<div class="lbl">'+esc(t.lbl)+'</div><h1>'+esc(p.testo)+'</h1>' +
+    (p.nota ? '<p class="nota">'+esc(p.nota)+'</p>' : '') +
+    '<div class="quando">🕒 '+esc(quando + rip)+'</div>';
+  document.title = p.testo + " · Emmedi";
+  cal.textContent = t.cal;
+  cal.addEventListener("click", ev => {
+    ev.preventDefault(); if(isNaN(d)) return;
+    const f = x => x.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+    const icsEsc = s => String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+    const fine = new Date(d.getTime() + 15*60000);
+    const rr = {giorno:"RRULE:FREQ=DAILY", settimana:"RRULE:FREQ=WEEKLY", mese:"RRULE:FREQ=MONTHLY",
+      giorni:"RRULE:FREQ=WEEKLY;BYDAY=" + (p.giorni||[]).map(g => ["SU","MO","TU","WE","TH","FR","SA"][g-1]).filter(Boolean).join(",")}[p.ripeti];
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Emmedi//IT","BEGIN:VEVENT",
+      "UID:"+Date.now()+"@emmedi","DTSTAMP:"+f(new Date()),"DTSTART:"+f(d),"DTEND:"+f(fine),
+      "SUMMARY:"+icsEsc(p.testo), p.nota ? "DESCRIPTION:"+icsEsc(p.nota) : null, rr || null,
+      "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(p.testo),"TRIGGER:PT0M","END:VALARM",
+      "END:VEVENT","END:VCALENDAR"].filter(Boolean).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+    a.download = "promemoria.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+}
+</script>
+</body></html>
