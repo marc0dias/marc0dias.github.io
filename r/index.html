@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Emmedi</title>
-<meta name="apple-itunes-app" content="app-id=6850124482">
+<script>
+// Banner di Safari: «Apri» passa a Emmedi l'intero link (anche la parte dopo il #),
+// così Emmedi 1.6 aggiunge il promemoria anche senza la conferma del sito da parte di Apple.
+document.write('<meta name="apple-itunes-app" content="app-id=6850124482, app-argument=' + location.href.replace(/"/g, '%22') + '">');
+</script>
 <style>
 :root{color-scheme:dark}
 body{margin:0;background:#1c1c1c;color:#fff;font:17px -apple-system,system-ui,sans-serif}
@@ -27,12 +31,12 @@ h1{font-size:24px;margin:6px 0 10px}
 </main>
 <script>
 const L = {
- it:{lbl:"Promemoria",store:"Scarica Emmedi",cal:"Aggiungi al Calendario",hint:"Hai già Emmedi? Torna al messaggio e tocca il link: Emmedi si apre e ti chiede di aggiungere il promemoria con la stessa nota, ora e suoneria.",err:"Questo link non contiene un promemoria valido.",rip:{giorno:"Ogni giorno",settimana:"Ogni settimana",giorni:"Giorni scelti",mese:"Ogni mese"}},
- pt:{lbl:"Lembrete",store:"Descarregar o Emmedi",cal:"Adicionar ao Calendário",hint:"Já tens o Emmedi? Volta à mensagem e toca no link: o Emmedi abre e pergunta se queres adicionar o lembrete com a mesma nota, hora e toque.",err:"Este link não contém um lembrete válido.",rip:{giorno:"Todos os dias",settimana:"Todas as semanas",giorni:"Dias escolhidos",mese:"Todos os meses"}},
- en:{lbl:"Reminder",store:"Get Emmedi",cal:"Add to Calendar",hint:"Already have Emmedi? Go back to the message and tap the link: Emmedi opens and asks to add the reminder with the same note, time and sound.",err:"This link doesn't contain a valid reminder.",rip:{giorno:"Every day",settimana:"Every week",giorni:"Chosen days",mese:"Every month"}},
- fr:{lbl:"Rappel",store:"Télécharger Emmedi",cal:"Ajouter au calendrier",hint:"Vous avez déjà Emmedi ? Revenez au message et touchez le lien : Emmedi s'ouvre et propose d'ajouter le rappel avec la même note, heure et sonnerie.",err:"Ce lien ne contient pas de rappel valide.",rip:{giorno:"Chaque jour",settimana:"Chaque semaine",giorni:"Jours choisis",mese:"Chaque mois"}},
- de:{lbl:"Erinnerung",store:"Emmedi laden",cal:"Zum Kalender hinzufügen",hint:"Du hast Emmedi schon? Geh zurück zur Nachricht und tippe auf den Link: Emmedi öffnet sich und fragt, ob du die Erinnerung mit gleicher Notiz, Uhrzeit und Ton hinzufügen willst.",err:"Dieser Link enthält keine gültige Erinnerung.",rip:{giorno:"Jeden Tag",settimana:"Jede Woche",giorni:"Ausgewählte Tage",mese:"Jeden Monat"}},
- es:{lbl:"Recordatorio",store:"Descargar Emmedi",cal:"Añadir al calendario",hint:"¿Ya tienes Emmedi? Vuelve al mensaje y toca el enlace: Emmedi se abre y te pregunta si quieres añadir el recordatorio con la misma nota, hora y tono.",err:"Este enlace no contiene un recordatorio válido.",rip:{giorno:"Cada día",settimana:"Cada semana",giorni:"Días elegidos",mese:"Cada mes"}}
+ it:{lbl:"Promemoria",store:"Scarica Emmedi",cal:"Aggiungi al Calendario",hint:"Hai già Emmedi? Tocca «Apri» nel riquadro in alto: Emmedi si apre e ti chiede di aggiungere il promemoria con la stessa nota, ora e suoneria.",err:"Questo link non contiene un promemoria valido.",rip:{giorno:"Ogni giorno",settimana:"Ogni settimana",giorni:"Giorni scelti",mese:"Ogni mese"}},
+ pt:{lbl:"Lembrete",store:"Descarregar o Emmedi",cal:"Adicionar ao Calendário",hint:"Já tens o Emmedi? Toca em «Abrir» no quadro em cima: o Emmedi abre e pergunta se queres adicionar o lembrete com a mesma nota, hora e toque.",err:"Este link não contém um lembrete válido.",rip:{giorno:"Todos os dias",settimana:"Todas as semanas",giorni:"Dias escolhidos",mese:"Todos os meses"}},
+ en:{lbl:"Reminder",store:"Get Emmedi",cal:"Add to Calendar",hint:"Already have Emmedi? Tap «Open» in the banner at the top: Emmedi opens and asks to add the reminder with the same note, time and sound.",err:"This link doesn't contain a valid reminder.",rip:{giorno:"Every day",settimana:"Every week",giorni:"Chosen days",mese:"Every month"}},
+ fr:{lbl:"Rappel",store:"Télécharger Emmedi",cal:"Ajouter au calendrier",hint:"Vous avez déjà Emmedi ? Touchez « Ouvrir » dans la bannière en haut : Emmedi s'ouvre et propose d'ajouter le rappel avec la même note, heure et sonnerie.",err:"Ce lien ne contient pas de rappel valide.",rip:{giorno:"Chaque jour",settimana:"Chaque semaine",giorni:"Jours choisis",mese:"Chaque mois"}},
+ de:{lbl:"Erinnerung",store:"Emmedi laden",cal:"Zum Kalender hinzufügen",hint:"Du hast Emmedi schon? Tippe oben im Banner auf «Öffnen»: Emmedi öffnet sich und fragt, ob du die Erinnerung mit gleicher Notiz, Uhrzeit und Ton hinzufügen willst.",err:"Dieser Link enthält keine gültige Erinnerung.",rip:{giorno:"Jeden Tag",settimana:"Jede Woche",giorni:"Ausgewählte Tage",mese:"Jeden Monat"}},
+ es:{lbl:"Recordatorio",store:"Descargar Emmedi",cal:"Añadir al calendario",hint:"¿Ya tienes Emmedi? Toca «Abrir» en el banner de arriba: Emmedi se abre y te pregunta si quieres añadir el recordatorio con la misma nota, hora y tono.",err:"Este enlace no contiene un recordatorio válido.",rip:{giorno:"Cada día",settimana:"Cada semana",giorni:"Días elegidos",mese:"Cada mes"}}
 };
 const lang = (navigator.language||"it").slice(0,2), t = L[lang] || L.en;
 document.documentElement.lang = lang;
