@@ -4,6 +4,9 @@
 <script>
 // Banner di Safari: «Apri» passa a Emmedi l'intero link (anche la parte dopo il #),
 // così Emmedi 1.6 aggiunge il promemoria anche senza la conferma del sito da parte di Apple.
+// Safari riusa la pagina se cambia solo la parte dopo il #: ricarica per mostrare il promemoria nuovo.
+window.addEventListener('hashchange', function () { location.reload(); });
+window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
 document.write('<meta name="apple-itunes-app" content="app-id=6850124482, app-argument=' + location.href.replace(/"/g, '%22') + '">');
 </script>
 <style>
